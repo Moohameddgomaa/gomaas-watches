@@ -32,10 +32,10 @@
   /* state: kept in this browser tab only */
   var store = { favs: [], reqs: [] };
   try {
-    var saved = JSON.parse(sessionStorage.getItem('gomaas-watches-demo') || 'null');
+    var saved = JSON.parse(sessionStorage.getItem('gomaas-watches-app') || 'null');
     if (saved && Array.isArray(saved.favs) && Array.isArray(saved.reqs)) store = saved;
   } catch (e) { /* storage unavailable: keep in memory */ }
-  function persist() { try { sessionStorage.setItem('gomaas-watches-demo', JSON.stringify(store)); } catch (e) { /* ignore */ } }
+  function persist() { try { sessionStorage.setItem('gomaas-watches-app', JSON.stringify(store)); } catch (e) { /* ignore */ } }
 
   function byId(id) { for (var i = 0; i < WATCHES.length; i++) if (WATCHES[i].id === id) return WATCHES[i]; return null; }
   function isFav(id) { return store.favs.indexOf(id) !== -1; }
@@ -107,7 +107,7 @@
         out += '<div class="section-head"><h2>Viewing requests</h2></div><div class="req-list">' + store.reqs.map(function (r) {
           var w = byId(r.id); if (!w) return '';
           return '<a class="req" href="#/watch/' + w.id + '">' + img(w.img, '', 52, 60) + '<div><b>' + w.name + '</b><small>' + esc(r.day) + ' · for ' + esc(r.name) + '</small></div></a>';
-        }).join('') + '</div><p class="credit">Demo only. These requests live in this browser tab and were not sent anywhere.</p>';
+        }).join('') + '</div><p class="credit">Preview only. These requests live in this browser tab and were not sent anywhere.</p>';
       }
       return out + '</div>';
     },
@@ -122,7 +122,7 @@
         '<div class="wide-img">' + img('luxury-box', 'Gomaa’s Watches gift box', 1400, 781) + '</div>' +
         '<div class="copy"><p class="eyebrow">Gift-ready experience</p><h2>Presented like the first chapter of an heirloom.</h2>' +
         '<p>Each watch arrives in a structured luxury box with soft ivory lining and warm gold details.</p></div>' +
-        '<p class="credit">Demo app built by <a href="https://development.themgtechnology.com" target="_blank" rel="noopener">The Mind Gate Technology</a></p></div>';
+        '<p class="credit">Built by <a href="https://development.themgtechnology.com" target="_blank" rel="noopener">The Mind Gate Technology</a></p></div>';
     }
   };
 
@@ -188,7 +188,7 @@
       '<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="e.g. Omar Hassan" maxlength="40" required></div>' +
       '<div class="field"><label for="f-day">Preferred day</label><select id="f-day" name="day">' + DAYS.map(function (d) { return '<option>' + d + '</option>'; }).join('') + '</select></div>' +
       '<button class="btn btn-wide" type="submit">Send request</button>' +
-      '<p class="note">Demo only. Nothing is sent anywhere.</p></form>');
+      '<p class="note">Preview only. Nothing is sent anywhere.</p></form>');
     document.getElementById('req-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var name = document.getElementById('f-name').value.trim() || 'You';
@@ -196,7 +196,7 @@
       store.reqs.unshift({ id: w.id, name: name, day: day }); persist();
       sheet.innerHTML = '<div class="grab"></div><div class="done"><div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>' +
         '<h2 id="sheet-title">Request received</h2><p class="sub">' + esc(w.name) + ' · ' + esc(day) + '. In the real app, our team would confirm with you.</p>' +
-        '<button class="btn btn-wide" data-close>Done</button><p class="note">Demo only. Find it under Saved.</p></div>';
+        '<button class="btn btn-wide" data-close>Done</button><p class="note">Preview only. Find it under Saved.</p></div>';
       var b = sheet.querySelector('[data-close]'); if (b) b.focus({ preventScroll: true });
     });
   }

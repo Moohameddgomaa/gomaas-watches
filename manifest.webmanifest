@@ -1,5 +1,5 @@
 {
- "name": "Gomaa's Watches (Demo)",
+ "name": "Gomaa's Watches",
  "short_name": "Gomaa's Watches",
  "start_url": "./",
  "scope": "./",
@@ -7,7 +7,7 @@
  "orientation": "portrait",
  "background_color": "#14201b",
  "theme_color": "#14201b",
- "description": "Demo of the Gomaa's Watches mobile app. Display version only.",
+ "description": "Preview of the Gomaa's Watches mobile app. Display version only.",
  "icons": [
   {
    "src": "images/icon-192.png",
